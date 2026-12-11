@@ -22,6 +22,7 @@
             --text-main: #f4f4f5;
             --text-muted: #a1a1aa;
             --border-color: #3f3f46;
+            --green: #10b981;
         }
 
         * {
@@ -31,12 +32,16 @@
             font-family: 'Outfit', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body { 
             background-color: #111113;
             color: #f4f4f5;
             min-height: 100vh;
             overflow-x: hidden;
-            background-image: linear-gradient(rgba(17, 17, 19, 0.75), rgba(17, 17, 19, 0.85)), url('fondo-camiones.jfif');
+            background-image: linear-gradient(rgba(17, 17, 19, 0.78), rgba(17, 17, 19, 0.88)), url('fondo-camiones.jfif');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -44,35 +49,441 @@
 
         /* TICKER ANIMADO SUPERIOR */
         .ticker-wrap { width: 100%; background: var(--brand); color: white; padding: 6px 0; overflow: hidden; position: fixed; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-        .ticker { display: inline-block; white-space: nowrap; padding-left: 100%; animation: ticker 25s linear infinite; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; }
+        .ticker { display: inline-block; white-space: nowrap; padding-left: 100%; animation: ticker 28s linear infinite; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.8px; }
+        .ticker:hover { animation-play-state: paused; }
         .ticker-item { padding: 0 2rem; border-right: 1px solid rgba(255,255,255,0.3); }
         @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
 
         /* HERO SECTION */
-        .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 40px; }
-        .brand-logo-svg { height: 130px; width: auto; margin-bottom: 20px; filter: drop-shadow(0 10px 20px rgba(234,88,12,0.4)); }
+        .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 110px 20px 35px; }
+        .brand-logo-svg { height: 125px; width: auto; margin-bottom: 20px; filter: drop-shadow(0 10px 20px rgba(234,88,12,0.4)); }
         
-        .hero-title { font-size: 3.5rem; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 20px; max-width: 900px; text-transform: uppercase; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
-        .hero-subtitle { font-size: 1.4rem; font-weight: 600; color: #f4f4f5; max-width: 800px; line-height: 1.5; margin-bottom: 30px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .hero-title { font-size: 3.3rem; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 18px; max-width: 900px; text-transform: uppercase; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .hero-subtitle { font-size: 1.32rem; font-weight: 600; color: #f4f4f5; max-width: 800px; line-height: 1.5; margin-bottom: 26px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
         
-        .trust-badges { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 50px; }
-        .badge { background: rgba(17, 17, 19, 0.85); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 50px; font-size: 0.95rem; font-weight: 800; color: var(--brand); backdrop-filter: blur(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .trust-badges { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+        .badge { background: rgba(17, 17, 19, 0.85); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 50px; font-size: 0.92rem; font-weight: 800; color: var(--brand); backdrop-filter: blur(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+
+        .btn-jump-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(234, 88, 12, 0.16);
+            border: 1.5px solid var(--brand);
+            color: #ffffff;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            margin-bottom: 14px;
+            backdrop-filter: blur(6px);
+        }
+        .btn-jump-live:hover {
+            background: var(--brand);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.4);
+        }
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+            display: inline-block;
+            animation: pulseDot 1.6s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
 
         /* PANELES DE ACCIÓN PRINCIPALES */
-        .action-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; width: 100%; margin: 0 auto; padding: 0 20px 80px; }
-        .action-card { background: rgba(24, 24, 27, 0.92); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px 30px; text-align: center; backdrop-filter: blur(10px); transition: all 0.3s; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .action-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; width: 100%; margin: 0 auto; padding: 0 20px 55px; }
+        .action-card { background: rgba(24, 24, 27, 0.92); border: 1px solid var(--border-color); border-radius: 20px; padding: 38px 28px; text-align: center; backdrop-filter: blur(10px); transition: all 0.3s; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
         .action-card:hover { border-color: var(--brand); transform: translateY(-5px); box-shadow: 0 15px 30px rgba(234, 88, 12, 0.2); }
-        .card-icon { font-size: 3.5rem; color: var(--brand); margin-bottom: 20px; }
-        .action-card h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; color: white; }
-        .action-card p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; margin-bottom: 25px; }
+        .card-icon { font-size: 3.3rem; color: var(--brand); margin-bottom: 18px; }
+        .action-card h3 { font-size: 1.75rem; font-weight: 800; margin-bottom: 14px; color: white; }
+        .action-card p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.5; margin-bottom: 24px; }
         
-        .btn-giant { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--brand); color: white; padding: 18px; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: 0.3s; margin-bottom: 12px; box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3); }
+        .btn-giant { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--brand); color: white; padding: 17px; border: none; border-radius: 12px; font-size: 1.15rem; font-weight: 800; cursor: pointer; transition: 0.3s; margin-bottom: 12px; box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3); }
         .btn-giant:hover { background: var(--brand-hover); }
         .btn-giant-outline { background: transparent; border: 2px solid var(--text-muted); color: var(--text-main); box-shadow: none; }
         .btn-giant-outline:hover { border-color: var(--brand); color: var(--brand); }
 
+        /* =========================================================
+           TABLERO OPERATIVO EN VIVO (DOBLE CUADRO EN PARALELO)
+           IZQUIERDA: CAMIONES DISPONIBLES | DERECHA: CARGAS DISPONIBLES
+           ========================================================= */
+        .live-board-section {
+            max-width: 1280px;
+            margin: 0 auto 75px;
+            padding: 0 20px;
+        }
+        .live-board-box {
+            background: rgba(17, 17, 19, 0.94);
+            border: 1px solid rgba(234, 88, 12, 0.45);
+            border-radius: 22px;
+            padding: 30px 26px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
+        }
+        .live-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 18px;
+        }
+        .live-title-wrap h2 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+        .live-title-wrap p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .live-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .live-search {
+            background: var(--dark-surface-2);
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            min-width: 260px;
+        }
+        .live-search:focus {
+            outline: none;
+            border-color: var(--brand);
+        }
+        .btn-refresh {
+            background: var(--dark-surface-2);
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .btn-refresh:hover {
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+
+        /* GRILLA DE 2 CUADROS LADO A LADO */
+        .live-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .live-panel {
+            background: rgba(9, 9, 11, 0.72);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .live-panel.panel-camiones {
+            border-top: 4px solid var(--green);
+        }
+        .live-panel.panel-cargas {
+            border-top: 4px solid var(--brand);
+        }
+
+        .panel-header {
+            padding: 18px 20px;
+            background: rgba(24, 24, 27, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .panel-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .panel-header-title i {
+            font-size: 1.35rem;
+        }
+        .panel-camiones .panel-header-title i {
+            color: var(--green);
+        }
+        .panel-cargas .panel-header-title i {
+            color: var(--brand);
+        }
+        .panel-header-title h3 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+        .panel-header-title small {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .panel-count {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .panel-camiones .panel-count {
+            background: var(--green);
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+        }
+        .panel-cargas .panel-count {
+            background: var(--brand);
+            box-shadow: 0 0 14px rgba(234, 88, 12, 0.35);
+        }
+
+        .panel-list {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 680px;
+            overflow-y: auto;
+        }
+        .panel-list::-webkit-scrollbar {
+            width: 7px;
+        }
+        .panel-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .panel-list::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 999px;
+        }
+
+        .op-card {
+            background: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .op-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand);
+        }
+        .op-card.truck-card:hover {
+            border-color: var(--green);
+        }
+        .op-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .op-code {
+            background: #09090b;
+            border: 1px solid rgba(234, 88, 12, 0.45);
+            color: #fb923c;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+        .truck-card .op-code {
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #34d399;
+        }
+        .op-badge-urgencia {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 4px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .op-badge-vacio {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #34d399;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .op-route {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+        .op-route .arrow {
+            color: var(--brand);
+            margin: 0 6px;
+        }
+        .truck-card .op-route .arrow {
+            color: var(--green);
+        }
+        .op-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #d4d4d8;
+            background: rgba(9, 9, 11, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+        .op-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-meta-item i {
+            color: var(--brand);
+            width: 15px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .truck-card .op-meta-item i {
+            color: var(--green);
+        }
+        .op-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .op-footer {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .op-tarifa-box {
+            display: flex;
+            flex-direction: column;
+        }
+        .op-tarifa-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        .op-tarifa-val {
+            font-size: 0.94rem;
+            font-weight: 900;
+            color: #fb923c;
+        }
+        .truck-card .op-tarifa-val {
+            color: #34d399;
+        }
+        .op-expira {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-op-wsp {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #25D366;
+            color: #052e16;
+            font-weight: 900;
+            font-size: 0.9rem;
+            padding: 10px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-top: 4px;
+        }
+        .btn-op-wsp:hover {
+            background: #22c55e;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+        }
+
+        .live-empty {
+            text-align: center;
+            padding: 38px 18px;
+            background: rgba(24, 24, 27, 0.55);
+            border: 1px dashed var(--border-color);
+            border-radius: 14px;
+            color: var(--text-muted);
+        }
+        .live-empty i {
+            font-size: 2.1rem;
+            color: var(--brand);
+            margin-bottom: 10px;
+        }
+        .panel-camiones .live-empty i {
+            color: var(--green);
+        }
+        .live-empty h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+        .live-empty p {
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
         /* CARACTERÍSTICAS / PIE DE PÁGINA */
-        .features-section { background: rgba(17, 17, 19, 0.95); border-top: 1px solid var(--brand); padding: 80px 20px 40px; }
+        .features-section { background: rgba(17, 17, 19, 0.95); border-top: 1px solid var(--brand); padding: 70px 20px 40px; }
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; text-align: center; }
         .feature-item i { font-size: 2.5rem; color: var(--brand); margin-bottom: 15px; }
         .feature-item h4 { font-size: 1.3rem; margin-bottom: 10px; font-weight: 800; color: white; }
@@ -114,25 +525,39 @@
         .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 10px 20px rgba(0,0,0,0.4); z-index: 900; transition: 0.3s; text-decoration: none; border: 2px solid rgba(255,255,255,0.2); }
         .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 15px 25px rgba(37, 211, 102, 0.5); }
 
+        @media (max-width: 960px) {
+            .live-split-grid {
+                grid-template-columns: 1fr;
+            }
+            .panel-list {
+                max-height: none;
+            }
+        }
+
         @media (max-width: 768px) {
-            .hero-title { font-size: 2.2rem; }
-            .hero-subtitle { font-size: 1.1rem; }
-            .brand-logo-svg { height: 95px; }
-            .action-container { padding: 0 15px 50px; }
-            .action-card { padding: 30px 20px; }
+            .hero-title { font-size: 2.15rem; }
+            .hero-subtitle { font-size: 1.05rem; }
+            .brand-logo-svg { height: 92px; }
+            .action-container { padding: 0 15px 45px; }
+            .action-card { padding: 28px 20px; }
             .btn-giant { font-size: 1.05rem; padding: 15px; }
+            .live-board-box { padding: 20px 14px; }
+            .live-title-wrap h2 { font-size: 1.38rem; }
+            .live-search { width: 100%; min-width: 0; }
+            .live-controls { width: 100%; }
+            .btn-refresh { width: 100%; justify-content: center; }
+            .op-meta { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- TICKER ANIMADO SUPERIOR -->
+    <!-- TICKER ANIMADO SUPERIOR (RESUMEN EN VIVO DESDE SUPABASE) -->
     <div class="ticker-wrap">
-        <div class="ticker">
-            <span class="ticker-item"><i class="fas fa-check-circle"></i> Carga Asignada: Córdoba -> Rosario (Sider)</span>
-            <span class="ticker-item"><i class="fas fa-bolt"></i> Nueva Solicitud: CABA -> Mendoza (Furgón)</span>
-            <span class="ticker-item"><i class="fas fa-truck"></i> Chofer Registrado: Juan M. (Rosario - Chasis)</span>
-            <span class="ticker-item"><i class="fas fa-star"></i> Operación Finalizada: Arcor S.A. -> Sucursal Norte</span>
+        <div class="ticker" id="ticker-dinamico">
+            <span class="ticker-item"><i class="fas fa-satellite-dish"></i> Conectando con la Mesa Operativa de Nivel 9 en tiempo real...</span>
+            <span class="ticker-item"><i class="fas fa-shield-alt"></i> Cobertura Federal desde Polo 52, Córdoba hacia todo el país</span>
+            <span class="ticker-item"><i class="fas fa-truck"></i> Bolsa de Cargas y Camiones Disponibles actualizados al instante</span>
         </div>
     </div>
 
@@ -153,6 +578,12 @@
             <span class="badge"><i class="fas fa-headset"></i> Soporte Operativo 24/7</span>
             <span class="badge"><i class="fas fa-file-contract"></i> Transparencia Contractual</span>
         </div>
+
+        <a href="#tablero-vivo" class="btn-jump-live">
+            <span class="live-dot"></span>
+            <span id="hero-live-summary">Ver Camiones y Cargas Disponibles en Vivo</span>
+            <i class="fas fa-chevron-down"></i>
+        </a>
     </section>
 
     <!-- PANELES DE ACCIÓN -->
@@ -172,6 +603,66 @@
             <p>Sumá tu camión a Nivel 9 y accedé a cargas exclusivas para evitar volver vacío. Si ya sos parte, informanos tu ubicación al instante.</p>
             <button class="btn-giant" onclick="abrirModal('modalChoferNuevo')"><i class="fas fa-user-plus"></i> Sumar mi Camión a la Red</button>
             <button class="btn-giant btn-giant-outline" onclick="abrirModal('modalChoferExistente')"><i class="fas fa-map-marker-alt"></i> Ya soy parte: Informar Ubicación</button>
+        </div>
+    </section>
+
+    <!-- TABLERO OPERATIVO EN VIVO: 2 CUADROS LADO A LADO -->
+    <section class="live-board-section" id="tablero-vivo">
+        <div class="live-board-box">
+            <div class="live-header">
+                <div class="live-title-wrap">
+                    <h2><span class="live-dot"></span> Tablero Operativo en Vivo</h2>
+                    <p>Unidades vacías y cargas vigentes verificadas por Operaciones Nivel 9. Consultá y negociá directo por WhatsApp.</p>
+                </div>
+                <div class="live-controls">
+                    <input type="text" id="live-search-input" class="live-search" placeholder="Filtrar ambos cuadros por ciudad o vehículo..." oninput="renderizarAmbosCuadros()">
+                    <button type="button" class="btn-refresh" onclick="cargarTableroEnVivo(true)">
+                        <i class="fas fa-sync-alt" id="refresh-icon"></i> Actualizar
+                    </button>
+                </div>
+            </div>
+
+            <div class="live-split-grid">
+                <!-- CUADRO IZQUIERDO: CAMIONES DISPONIBLES -->
+                <div class="live-panel panel-camiones">
+                    <div class="panel-header">
+                        <div class="panel-header-title">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <h3>Camiones Disponibles</h3>
+                                <small>Unidades vacías en ruta listas para cargar</small>
+                            </div>
+                        </div>
+                        <span class="panel-count" id="count-camiones">0</span>
+                    </div>
+                    <div class="panel-list" id="lista-camiones-disponibles">
+                        <div class="live-empty">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <h4>Buscando camiones disponibles...</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUADRO DERECHO: CARGAS DISPONIBLES -->
+                <div class="live-panel panel-cargas">
+                    <div class="panel-header">
+                        <div class="panel-header-title">
+                            <i class="fas fa-boxes"></i>
+                            <div>
+                                <h3>Cargas Disponibles</h3>
+                                <small>Viajes vigentes — Tarifa a Consultar</small>
+                            </div>
+                        </div>
+                        <span class="panel-count" id="count-cargas">0</span>
+                    </div>
+                    <div class="panel-list" id="lista-cargas-disponibles">
+                        <div class="live-empty">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <h4>Buscando cargas disponibles...</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -202,7 +693,7 @@
     </section>
 
     <!-- WHATSAPP FLOTANTE -->
-    <a href="https://wa.me/5493517046541?text=Hola%20Nivel%209,%20los%20contacto%20desde%20el%20Portal%20Web.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n." class="whatsapp-float" target="_blank" title="Contactar a Administración">
+    <a href="https://wa.me/5493517046541?text=Hola%20Nivel%209,%20los%20contacto%20desde%20el%20Portal%20Web.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n." class="whatsapp-float" target="_blank" title="Contactar a Operaciones">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -244,12 +735,11 @@
                         </select>
                     </div>
 
-                    <!-- CAMPO DE TARIFA OFERTADA -->
                     <div class="form-group">
                         <label><i class="fas fa-hand-holding-usd" style="color:var(--brand);"></i> Tarifa Ofertada al Transporte ($ ARS)</label>
                         <input type="number" id="emp-tarifa" placeholder="Ej: 850000 (Dejar en 0 si es a cotizar)">
                         <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 6px; line-height: 1.4;">
-                            <i class="fas fa-info-circle" style="color: var(--brand);"></i> Esta tarifa se presentará a la red de transportistas. De no ser aceptada o requerir ajuste, el equipo de Nivel 9 se comunicará con usted para informarle contraofertas disponibles en la ruta.
+                            <i class="fas fa-info-circle" style="color: var(--brand);"></i> Esta tarifa se presentará de forma privada a la Mesa Operativa de Nivel 9 para gestionar su unidad.
                         </small>
                     </div>
 
@@ -324,29 +814,44 @@
         </div>
     </div>
 
-    <!-- MODAL 3: CHOFER EXISTENTE (REPORTAR UBICACIÓN ACTUAL) -->
+    <!-- MODAL 3: CHOFER EXISTENTE (REPORTAR VACÍO POR 12 HS SIN PISAR BASE) -->
     <div class="modal-overlay" id="modalChoferExistente" onmousedown="if(event.target===this) cerrarModales()">
-        <div class="modal-content" style="max-width: 450px;">
+        <div class="modal-content" style="max-width: 470px;">
             <div class="modal-header">
                 <h2><i class="fas fa-map-marker-alt"></i> Reportar Disponibilidad</h2>
                 <button class="btn-close" onclick="cerrarModales()">&times;</button>
             </div>
             <div class="modal-body" style="text-align: center;">
-                <p style="color: var(--text-muted); margin-bottom: 20px; font-size:0.95rem;">Si ya estás registrado en nuestra red, ingresá tu número de WhatsApp. El sistema actualizará tu ubicación actual sin llenar formularios largos.</p>
+                <p style="color: var(--text-muted); margin-bottom: 18px; font-size:0.93rem; line-height:1.45;">
+                    Ingresá tu WhatsApp y dónde estás vacío ahora. Tu unidad se publicará de forma anónima en nuestro tablero durante <strong style="color:#fff;">12 horas</strong> y notificará al instante a Operaciones de Nivel 9.
+                </p>
                 <form id="formChoferExistente" onsubmit="actualizarDisponibilidad(event)">
-                    <div class="form-group" style="text-align: left;"><label>Mi Número de WhatsApp *</label><input type="tel" id="ce-tel" required placeholder="Ej: 3512233444" style="font-size:1.2rem; text-align:center; letter-spacing:2px; font-weight:800; color:var(--brand);"></div>
-                    <div class="form-group" style="text-align: left;"><label>Ciudad donde estoy Vacío AHORA *</label><input type="text" id="ce-ubicacion" required placeholder="Ej: San Miguel de Tucumán"></div>
-                    <button type="submit" class="btn-giant" style="background: #10b981;"><i class="fas fa-satellite-dish"></i> Emitir Señal de Carga</button>
+                    <div class="form-group" style="text-align: left;">
+                        <label>Mi Número de WhatsApp *</label>
+                        <input type="tel" id="ce-tel" required placeholder="Ej: 3512233444" style="font-size:1.15rem; text-align:center; letter-spacing:2px; font-weight:800; color:var(--brand);">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label>Ciudad donde estoy Vacío AHORA *</label>
+                        <input type="text" id="ce-ubicacion" required placeholder="Ej: San Miguel de Tucumán">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label>Destino al que busco volver (Opcional)</label>
+                        <input type="text" id="ce-destino" placeholder="Ej: Córdoba, Rosario o Abierto a todo el país">
+                    </div>
+                    <button type="submit" class="btn-giant" style="background: #10b981;"><i class="fas fa-satellite-dish"></i> Emitir Señal de Vacío (12 hs)</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPT LOGICA (CONEXIÓN DIRECTA A SUPABASE) -->
+    <!-- SCRIPT LOGICA (CONEXIÓN DIRECTA A SUPABASE EN VIVO) -->
     <script>
-        // CREDENCIALES OFICIALES SUPABASE
         const SUPABASE_URL = 'https://yfrgqyezynojohqgkxjt.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_JAp9zWYr_ugkEkVg0WPI5A_gaA5I0sL';
+        const WSP_OPERACIONES = '5493517046541';
+
+        let cargasPublicas = [];
+        let camionesVacios = [];
 
         function obtenerCliente() {
             if (window._sbInstancia) return window._sbInstancia;
@@ -357,6 +862,36 @@
             return null;
         }
 
+        function escHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatearFechaCorta(fecha) {
+            if (!fecha) return 'A coordinar';
+            const s = String(fecha).trim();
+            if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+                const p = s.slice(0, 10).split('-');
+                return `${p[2]}/${p[1]}/${p[0]}`;
+            }
+            return s;
+        }
+
+        function tiempoRestanteTexto(fechaIso) {
+            if (!fechaIso) return 'Disponible ahora';
+            const diffMs = new Date(fechaIso).getTime() - Date.now();
+            if (isNaN(diffMs) || diffMs <= 0) return 'Últimos minutos';
+            const totalMin = Math.floor(diffMs / 60000);
+            const hs = Math.floor(totalMin / 60);
+            const min = totalMin % 60;
+            if (hs >= 1) return `Vigente ${hs}h ${min > 0 ? min + 'm' : ''}`.trim();
+            return `Vigente ${Math.max(1, min)} min`;
+        }
+
         window.abrirModal = function(id) { 
             cerrarModales(); 
             document.getElementById(id).style.display = 'flex'; 
@@ -365,6 +900,237 @@
         window.cerrarModales = function() { 
             document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'); 
         };
+
+        // CARGA EN VIVO DE AMBOS CUADROS DESDE LAS VISTAS SEGURAS
+        async function cargarTableroEnVivo(animarIcono = false) {
+            const icon = document.getElementById('refresh-icon');
+            if (animarIcono && icon) icon.classList.add('fa-spin');
+
+            try {
+                const cliente = obtenerCliente();
+                if (!cliente) throw new Error('Sin conexión a Supabase.');
+
+                const [resCargas, resVacios] = await Promise.all([
+                    cliente.from('v_cargas_publicas').select('*'),
+                    cliente.from('v_camiones_vacios_publicos').select('*')
+                ]);
+
+                if (!resCargas.error && Array.isArray(resCargas.data)) {
+                    cargasPublicas = resCargas.data;
+                }
+                if (!resVacios.error && Array.isArray(resVacios.data)) {
+                    camionesVacios = resVacios.data;
+                }
+
+                document.getElementById('count-camiones').textContent = camionesVacios.length;
+                document.getElementById('count-cargas').textContent = cargasPublicas.length;
+
+                const totalVivo = cargasPublicas.length + camionesVacios.length;
+                const heroSum = document.getElementById('hero-live-summary');
+                if (heroSum) {
+                    heroSum.textContent = totalVivo > 0
+                        ? `Tablero en Vivo: ${camionesVacios.length} Camiones · ${cargasPublicas.length} Cargas Disponibles`
+                        : 'Ver Tablero Operativo en Vivo';
+                }
+
+                renderizarAmbosCuadros();
+                actualizarTickerDinamico();
+            } catch (err) {
+                console.error('Error cargando tablero en vivo:', err);
+                const errHtml = `
+                    <div class="live-empty">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>No se pudo actualizar en este momento</h4>
+                        <p>Tocá "Actualizar" o consultanos directo por WhatsApp de Operaciones.</p>
+                    </div>
+                `;
+                const elCam = document.getElementById('lista-camiones-disponibles');
+                const elCar = document.getElementById('lista-cargas-disponibles');
+                if (elCam) elCam.innerHTML = errHtml;
+                if (elCar) elCar.innerHTML = errHtml;
+            } finally {
+                if (icon) setTimeout(() => icon.classList.remove('fa-spin'), 450);
+            }
+        }
+
+        function actualizarTickerDinamico() {
+            const tickerEl = document.getElementById('ticker-dinamico');
+            if (!tickerEl) return;
+
+            const items = [];
+            camionesVacios.slice(0, 6).forEach((v) => {
+                const destTxt = v.destino_preferido_vacio ? ` &rarr; Busca ${escHtml(v.destino_preferido_vacio)}` : ' (Disponible en zona)';
+                items.push(
+                    `<span class="ticker-item"><i class="fas fa-truck"></i> CAMIÓN ${escHtml(v.codigo_publico)}: ${escHtml(v.tipo)} en ${escHtml(v.ubicacion_vacio_actual)}${destTxt}</span>`
+                );
+            });
+            cargasPublicas.slice(0, 6).forEach((c) => {
+                items.push(
+                    `<span class="ticker-item"><i class="fas fa-box-open"></i> CARGA ${escHtml(c.codigo_publico)}: ${escHtml(c.origen)} &rarr; ${escHtml(c.destino)} (${escHtml(c.vehiculo || 'Unidad a definir')})</span>`
+                );
+            });
+
+            if (items.length === 0) {
+                tickerEl.innerHTML = `
+                    <span class="ticker-item"><i class="fas fa-shield-alt"></i> NIVEL 9 LOGÍSTICA — Operaciones Nacionales desde Polo 52, Córdoba</span>
+                    <span class="ticker-item"><i class="fas fa-box-open"></i> Dadores: Publicá tu carga y cotizá con flota validada</span>
+                    <span class="ticker-item"><i class="fas fa-truck"></i> Transportistas: Reportá tu camión vacío por 12 hs y evitá volver sin carga</span>
+                `;
+                return;
+            }
+
+            tickerEl.innerHTML = items.join('');
+        }
+
+        window.renderizarAmbosCuadros = function() {
+            const q = (document.getElementById('live-search-input')?.value || '').trim().toLowerCase();
+            renderizarCuadroCamiones(q);
+            renderizarCuadroCargas(q);
+        };
+
+        function renderizarCuadroCamiones(q) {
+            const cont = document.getElementById('lista-camiones-disponibles');
+            if (!cont) return;
+
+            const filtrados = camionesVacios.filter((v) => {
+                if (!q) return true;
+                const texto = `${v.codigo_publico} ${v.tipo} ${v.carroceria} ${v.capacidad} ${v.ubicacion_vacio_actual} ${v.destino_preferido_vacio || ''}`.toLowerCase();
+                return texto.includes(q);
+            });
+
+            if (filtrados.length === 0) {
+                cont.innerHTML = `
+                    <div class="live-empty">
+                        <i class="fas fa-truck-moving"></i>
+                        <h4>${q ? 'Sin camiones que coincidan con la búsqueda' : 'No hay camiones vacíos publicados ahora'}</h4>
+                        <p>¿Tenés una unidad vacía en ruta? Reportala en "Informar Ubicación" y se publica al instante por 12 hs.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cont.innerHTML = filtrados.map((v) => {
+                const destinoTexto = v.destino_preferido_vacio || 'Abierto / Todo el país';
+                const msgWsp = `Hola Nivel 9, consulto tarifa y disponibilidad por el CAMIÓN DISPONIBLE ${v.codigo_publico} (${v.tipo} - ${v.carroceria}) ubicado en ${v.ubicacion_vacio_actual}.`;
+                const urlWsp = `https://wa.me/${WSP_OPERACIONES}?text=${encodeURIComponent(msgWsp)}`;
+
+                return `
+                    <article class="op-card truck-card">
+                        <div class="op-card-top">
+                            <span class="op-code">#${escHtml(v.codigo_publico)}</span>
+                            <span class="op-badge-vacio"><i class="fas fa-check-circle"></i> Disponible Ahora</span>
+                        </div>
+
+                        <div class="op-route">
+                            ${escHtml(v.ubicacion_vacio_actual)} <span class="arrow">&rarr;</span> ${escHtml(destinoTexto)}
+                        </div>
+
+                        <div class="op-meta">
+                            <div class="op-meta-item" title="Tipo de Unidad">
+                                <i class="fas fa-truck"></i>
+                                <span>${escHtml(v.tipo)}</span>
+                            </div>
+                            <div class="op-meta-item" title="Carrocería">
+                                <i class="fas fa-trailer"></i>
+                                <span>${escHtml(v.carroceria)}</span>
+                            </div>
+                            <div class="op-meta-item" title="Capacidad">
+                                <i class="fas fa-cubes"></i>
+                                <span>${escHtml(v.capacidad)}</span>
+                            </div>
+                            <div class="op-meta-item" title="Vigencia">
+                                <i class="far fa-clock"></i>
+                                <span>${escHtml(tiempoRestanteTexto(v.vacio_publicado_hasta))}</span>
+                            </div>
+                        </div>
+
+                        <div class="op-footer">
+                            <div class="op-tarifa-box">
+                                <span class="op-tarifa-label">Contratación Directa</span>
+                                <span class="op-tarifa-val">Tarifa a Consultar</span>
+                            </div>
+                            <a href="${urlWsp}" target="_blank" class="btn-op-wsp">
+                                <i class="fab fa-whatsapp"></i> Reservar / Consultar Unidad
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderizarCuadroCargas(q) {
+            const cont = document.getElementById('lista-cargas-disponibles');
+            if (!cont) return;
+
+            const filtradas = cargasPublicas.filter((c) => {
+                if (!q) return true;
+                const texto = `${c.codigo_publico} ${c.origen} ${c.destino} ${c.vehiculo} ${c.volumen_peso} ${c.descripcion || ''}`.toLowerCase();
+                return texto.includes(q);
+            });
+
+            if (filtradas.length === 0) {
+                cont.innerHTML = `
+                    <div class="live-empty">
+                        <i class="fas fa-box-open"></i>
+                        <h4>${q ? 'Sin cargas que coincidan con la búsqueda' : 'No hay cargas públicas abiertas ahora'}</h4>
+                        <p>Si necesitás transportar mercadería, cargá tu pedido en "Solicitar Flete" o escribinos por WhatsApp.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cont.innerHTML = filtradas.map((c) => {
+                const msgWsp = `Hola Nivel 9, consulto tarifa y disponibilidad para postularme a la CARGA ${c.codigo_publico}: ${c.origen} -> ${c.destino} (${c.vehiculo || 'Unidad'}).`;
+                const urlWsp = `https://wa.me/${WSP_OPERACIONES}?text=${encodeURIComponent(msgWsp)}`;
+                const badgeHtml = c.badge_urgencia
+                    ? `<span class="op-badge-urgencia"><i class="fas fa-bolt"></i> ${escHtml(c.badge_urgencia)}</span>`
+                    : `<span class="op-expira"><i class="far fa-clock"></i> ${escHtml(tiempoRestanteTexto(c.publicado_hasta))}</span>`;
+
+                return `
+                    <article class="op-card">
+                        <div class="op-card-top">
+                            <span class="op-code">#${escHtml(c.codigo_publico)}</span>
+                            ${badgeHtml}
+                        </div>
+
+                        <div class="op-route">
+                            ${escHtml(c.origen)} <span class="arrow">&rarr;</span> ${escHtml(c.destino)}
+                        </div>
+
+                        <div class="op-meta">
+                            <div class="op-meta-item" title="Vehículo requerido">
+                                <i class="fas fa-truck"></i>
+                                <span>${escHtml(c.vehiculo || 'Indistinto')}</span>
+                            </div>
+                            <div class="op-meta-item" title="Volumen / Peso">
+                                <i class="fas fa-weight-hanging"></i>
+                                <span>${escHtml(c.volumen_peso || 'Carga General')}</span>
+                            </div>
+                            <div class="op-meta-item" title="Fecha estimada">
+                                <i class="far fa-calendar-alt"></i>
+                                <span>${escHtml(formatearFechaCorta(c.fecha))}</span>
+                            </div>
+                            <div class="op-meta-item" title="Vigencia">
+                                <i class="far fa-clock"></i>
+                                <span>${escHtml(tiempoRestanteTexto(c.publicado_hasta))}</span>
+                            </div>
+                        </div>
+
+                        ${c.descripcion ? `<div class="op-desc">${escHtml(c.descripcion)}</div>` : ''}
+
+                        <div class="op-footer">
+                            <div class="op-tarifa-box">
+                                <span class="op-tarifa-label">Condición Comercial</span>
+                                <span class="op-tarifa-val">${escHtml(c.tarifa_texto || 'Tarifa a Consultar')}</span>
+                            </div>
+                            <a href="${urlWsp}" target="_blank" class="btn-op-wsp">
+                                <i class="fab fa-whatsapp"></i> Postularme / Consultar Tarifa
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
 
         // 1. REGISTRO CHOFER NUEVO -> TABLA "transportistas"
         async function registrarChofer(e) {
@@ -446,55 +1212,50 @@
             }
         }
 
-        // 3. CHOFER EXISTENTE (REPORTAR UBICACIÓN ACTUAL) -> ACTUALIZA O CREA EN "transportistas"
+        // 3. CHOFER EXISTENTE -> PUBLICA VACÍO POR 12 HS SIN PISAR SU CIUDAD BASE
         async function actualizarDisponibilidad(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
             const textoOriginal = btn.innerHTML;
             const tel = document.getElementById('ce-tel').value.trim();
             const ubicacion = document.getElementById('ce-ubicacion').value.trim();
+            const destino = document.getElementById('ce-destino').value.trim();
             
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Actualizando GPS...'; 
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publicando Disponibilidad...'; 
             btn.disabled = true;
 
             try {
                 const cliente = obtenerCliente();
                 if (!cliente) throw new Error('No se pudo conectar a la base de datos.');
 
-                // Busca por teléfono y actualiza la ubicación
-                const { data, error } = await cliente
-                    .from('transportistas')
-                    .update({ ubicacion: ubicacion })
-                    .eq('telefono', tel)
-                    .select();
+                const { error } = await cliente.rpc('reportar_vacio_portal', {
+                    p_telefono: tel,
+                    p_ubicacion_actual: ubicacion,
+                    p_destino_preferido: destino || null
+                });
 
                 if (error) throw error;
 
-                // Si aún no estaba empadronado con ese número, lo deja registrado con la ubicación reportada
-                if (!data || data.length === 0) {
-                    await cliente.from('transportistas').insert([{
-                        id: 'TRANSP-' + Date.now(),
-                        nombre: 'Chofer Red (Reporte Vacío)',
-                        telefono: tel,
-                        ubicacion: ubicacion,
-                        tipo: 'A verificar',
-                        marca_modelo: 'A verificar',
-                        carroceria: 'A verificar',
-                        capacidad: 'A verificar',
-                        patente: 'S/D'
-                    }]);
-                }
-
-                alert("¡Ubicación Actualizada en la Mesa de Nivel 9! Estamos buscando cruces logísticos para sacarte de " + ubicacion + ".");
+                alert(`¡Señal emitida! Tu camión ya figura disponible desde ${ubicacion} durante 12 horas y avisamos a Operaciones de Nivel 9.`);
                 cerrarModales();
                 e.target.reset();
+
+                // Refresca ambos cuadros y baja directo al tablero
+                await cargarTableroEnVivo(true);
+                document.getElementById('tablero-vivo')?.scrollIntoView({ behavior: 'smooth' });
             } catch (err) {
-                alert("Error al actualizar la ubicación: " + err.message);
+                alert("Error al reportar disponibilidad: " + err.message);
             } finally {
                 btn.innerHTML = textoOriginal; 
                 btn.disabled = false;
             }
         }
+
+        // INICIO AUTOMÁTICO + ACTUALIZACIÓN SILENCIOSA CADA 60 SEGUNDOS
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarTableroEnVivo(false);
+            setInterval(() => cargarTableroEnVivo(false), 60000);
+        });
     </script>
 </body>
 </html>
